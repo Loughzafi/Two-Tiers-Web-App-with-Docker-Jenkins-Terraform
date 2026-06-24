@@ -407,6 +407,19 @@ pipeline {
           highlights = highlights.takeRight(20)
         }
 
+        def redactLine = { String line ->
+          def masked = line ?: ''
+          masked = masked.replaceAll(/(?i)(authorization\s*:\s*bearer\s+)[^\s"']+/, '$1***')
+          masked = masked.replaceAll(/(?i)(token\s*[=:]\s*)[^\s"']+/, '$1***')
+          masked = masked.replaceAll(/(?i)(secret\s*[=:]\s*)[^\s"']+/, '$1***')
+          masked = masked.replaceAll(/(?i)(password\s*[=:]\s*)[^\s"']+/, '$1***')
+          masked = masked.replaceAll(/(?i)(client_secret\s*[=:]\s*)[^\s"']+/, '$1***')
+          masked = masked.replaceAll(/https?:\/\/[^\s"']*(?:token|secret|password|sig)=[^\s"']+/, '***REDACTED_URL***')
+          return masked
+        }
+
+        highlights = highlights.collect { redactLine(it) }
+
         def summaryLines = [
           "Build failure summary",
           "Job: ${env.JOB_NAME}",

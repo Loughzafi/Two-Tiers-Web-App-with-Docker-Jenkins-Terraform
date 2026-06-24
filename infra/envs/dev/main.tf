@@ -94,8 +94,7 @@ module "web_app" {
   ]
 
   secret_env_vars = [
-    { name = "DB_PASSWORD", secret_name = "db-password" },
-    { name = "MYSQL_ROOT_PASSWORD", secret_name = "mysql-root-password" }
+    { name = "DB_PASSWORD", secret_name = "db-password" }
   ]
 
   secrets = [
