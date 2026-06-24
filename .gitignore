@@ -1,0 +1,31 @@
+# Node modules
+app/node_modules/
+
+# Env files
+.env
+app/.env
+jenkins/.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Docker volumes and temp data
+**/mysql-data/
+
+# Terraform local state and secrets
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+**/terraform.tfvars
+**/backend.hcl
+
+# Jenkins pipeline runtime artifacts
+failure-summary.txt
+notify-payload.json
+.latest_revision

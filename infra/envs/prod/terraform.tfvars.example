@@ -1,0 +1,38 @@
+subscription_id                = "00000000-0000-0000-0000-000000000000"
+resource_group_name            = "rg-two-tier-prod-eastus"
+location                       = "eastus"
+
+# Must be globally unique and lowercase only.
+acr_name                       = "acrtwotierprod12345"
+acr_sku                        = "Standard"
+acr_admin_enabled              = false
+key_vault_name                 = "kv-two-tier-prod-eastus"
+key_vault_purge_protection_enabled = true
+
+log_analytics_workspace_name   = "law-two-tier-prod-eastus"
+container_app_environment_name = "cae-two-tier-prod-eastus"
+web_app_name                   = "ca-two-tier-web-prod"
+web_revision_mode              = "Multiple"
+
+# Update this to your pushed image tag from Jenkins.
+web_image = "acrtwotierprod12345.azurecr.io/two-tier-webapp:sha-CHANGE_ME"
+
+db_host             = "mysql-prod.example.internal"
+db_port             = 3306
+db_name             = "appdb"
+db_user             = "appuser"
+
+key_vault_secret_ids = {
+  db-password         = "https://kv-two-tier-prod-eastus.vault.azure.net/secrets/db-password/CHANGE_ME"
+  mysql-root-password = "https://kv-two-tier-prod-eastus.vault.azure.net/secrets/mysql-root-password/CHANGE_ME"
+}
+
+web_min_replicas = 2
+web_max_replicas = 6
+
+log_retention_days = 90
+
+tags = {
+  owner       = "devops"
+  cost_center = "production"
+}

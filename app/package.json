@@ -1,0 +1,31 @@
+{
+  "name": "two-tier-web-app",
+  "version": "1.0.0",
+  "description": "2-tier web app for DevOps portfolio with Docker and Jenkins",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "lint": "eslint \"src/**/*.js\" \"test/**/*.js\"",
+    "test": "node --test"
+  },
+  "keywords": [
+    "devops",
+    "docker",
+    "jenkins",
+    "mysql",
+    "express"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mysql2": "^3.11.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "supertest": "^7.0.0"
+  }
+}
